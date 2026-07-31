@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✨ QuizLab</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ===== FONTS ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+
+    <!-- ===== CONFETTI ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1">
+    </script>
+</head>
+<body>
+
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ===== WELCOME OVERLAY ===== -->
+    <div id="welcomeOverlay">
+        <div class="welcome-content">
+            <div class="welcome-emoji">🧠</div>
+            <div class="welcome-title">Welcome, Explorer!</div>
+            <div class="welcome-sub"><strong>QuizLab</strong> · Different subjects · 2 difficulties</div>
+            <div class="welcome-message">“Every answer unlocks a new frontier.”</div>
+            <button class="play-btn" id="playBtn">▶ &nbsp; Play</button>
+            <div class="welcome-footer">⚡ 8 questions per subj · timed · adaptive</div>
+        </div>
+    </div>
+
+    <!-- ===== SELECTION OVERLAY ===== -->
+    <div id="selectionOverlay" class="selection-overlay hide">
+        <div class="selection-content">
+            <h2 class="selection-title">🎯 Choose Your Challenge</h2>
+
+            <!-- Subject Selection -->
+            <div class="selection-group">
+                <label class="selection-label">📚 Select Subject</label>
+                <div class="selection-options" id="selectionSubjects"></div>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div class="selection-group">
+                <label class="selection-label">⚡ Select Difficulty</label>
+                <div class="selection-options" id="selectionDifficulties">
+                    <button class="selection-btn active" data-diff="easy">🟢 Easy</button>
+                    <button class="selection-btn" data-diff="extreme">🔴 Extreme</button>
+                </div>
+            </div>
+
+            <button class="selection-start-btn" id="selectionStartBtn">🚀 Start Quiz</button>
+            <button class="selection-back-btn" id="selectionBackBtn">← Back</button>
+        </div>
+    </div>
+
+    <!-- ===== MAIN GAME ===== -->
+    <div class="game-container" id="app">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <h1 id="logoTitle">🧪 QuizLab</h1>
+            <div class="top-actions">
+                <button class="icon-btn" id="themeToggle">🌓 Theme</button>
+                <button class="icon-btn" id="soundToggle">🔊</button>
+                <div class="timer-ring" id="timerRing" style="--progress:100%">
+                    <div class="timer-ring-inner" id="timerDisplay">15</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-panel">
+            <div class="stat">⭐ <strong id="pointsDisplay">0</strong></div>
+            <div class="stat">🔥 Streak <strong id="streakDisplay">0</strong></div>
+            <div class="stat"><span class="streak-badge" id="streakBonusLabel">+0</span></div>
+            <div class="stat"><span id="difficultyBadge" class="difficulty-badge difficulty-easy">Easy</span></div>
+            <div class="stat"><span id="subjectBadge" class="subject-badge">World Capitals</span></div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="progress-area">
+            <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-label"><span>📊 progress</span><span id="progressText">0 / 8</span></div>
+        </div>
+
+        <!-- QUESTION -->
+        <div class="question-box" id="questionBox">
+            <div class="question-text" id="questionText">Select your subject and difficulty to begin</div>
+        </div>
+        <div id="optionsContainer"></div>
+        <div class="feedback-msg" id="feedbackMessage">✨ choose an option</div>
+
+        <!-- ACTIONS -->
+        <div class="action-area">
+            <button class="next-btn" id="nextBtn" disabled>▶ Next</button>
+            <button class="reset-btn" id="resetBtn">⟳ Reset</button>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div class="achievements" id="achievementList">
+            <div class="badge" data-ach="first">⭐ First</div>
+            <div class="badge" data-ach="perfect">🏆 Perfect</div>
+            <div class="badge" data-ach="explorer">🧭 Explorer</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
